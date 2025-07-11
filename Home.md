@@ -66,7 +66,7 @@ File: `.github/workflows/ci.yml`
 ***
 
 
-## Workflow: `Bump Version`
+## Workflow: Bump Version
 File: `.github/workflows/bump-version.yml`
 
 ### Core Logic & Security
