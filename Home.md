@@ -14,7 +14,7 @@ File: `.github/workflows/ci.yml`
 
 ## Jobs & Logic
 1. `bump_version_check`
-- Type: Reusable workflow ([.github/workflows/bump-version.yml](https://github.com/decentraland/launcher-rust/wiki/.github/workflows/bump-version.yml))
+- Type: Reusable workflow (`.github/workflows/bump-version.yml`)
 - Purpose:
   - Detects if a version bump is needed.
   - Outputs:
