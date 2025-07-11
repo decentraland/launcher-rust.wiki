@@ -97,7 +97,7 @@ File: `.github/workflows/bump-version.yml`
 - Only possible using a secure bot token.
 
 6. Auto-approve PR & Enable auto-merge
-- PRs from the bot are auto-approved and set to squash-merge for safety.
+- PRs from the bot are auto-approved and set to squash-merge for safety as `decentraland-bot`.
 
 7. Evaluate if we should run tests and release
 - Checks if running on a PR (not from a bump branch), or on a `main` push with a bump.
