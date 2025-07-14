@@ -102,3 +102,27 @@ File: `.github/workflows/bump-version.yml`
 7. Evaluate if we should run tests and release
 - Checks if running on a PR (not from a bump branch), or on a `main` push with a bump.
 - Sets output flag for downstream jobs.
+
+***
+
+## Scenario Summary
+
+This table summarizes how each job in the CI pipeline behaves in key scenarios: a normal PR push, an autobump PR push, and after each is merged to the `main` branch. It clarifies which parts of the workflow run in each situation, helping maintainers and contributors understand the pipeline’s logic and what to expect after every PR or automated version bump.
+
+| Scenario                    | bump_version_check | typechecking/tests  | comment_start/end | draft_release | check_release_status |
+|-----------------------------|:------------------:|:-------------------:|:-----------------:|:-------------:|:--------------------:|
+| Normal PR push              |        ✅           |          ✅         |         ✅       |       ✅       |         ✅           |
+| Normal PR merged to main    |        ✅           |          ❌         |         ❌       |       ❌       |         ✅           |
+| Autobump PR push            |        ✅           |          ❌         |         ❌       |       ❌       |         ✅           |
+| Autobump PR merged to main  |        ✅           |          ✅         |         ❌       |       ✅       |         ✅           |
+
+Legend:  
+✅ Job runs  
+❌ Job does not run    
+
+**Notes:**
+- `comment_start` and `comment_end` are only relevant for pull request events on normal PRs.
+- For normal PR merged & autobump PR pushes, only `bump_version_check` and `check_release_status` run; the rest of the pipeline is skipped until the autobump PR is merged.
+- When autobump PR is merged to `main`, the full release pipeline (`typechecking`, `tests`, `draft_release`, `check_release_status`) runs.
+- The `check_release_status` job always runs after `draft_release` and will fail the workflow if the release step fails (not if it is skipped).
+- This logic ensures that test and release jobs only run when appropriate, avoiding duplicate releases or builds from automated bump PRs.
