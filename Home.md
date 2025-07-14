@@ -109,7 +109,7 @@ File: `.github/workflows/bump-version.yml`
 
 This table summarizes how each job in the CI pipeline behaves in key scenarios: a normal PR push, an autobump PR push, and after each is merged to the `main` branch. It clarifies which parts of the workflow run in each situation, helping maintainers and contributors understand the pipeline’s logic and what to expect after every PR or automated version bump.
 
-| Scenario                    | bump_version_check | typechecking<br>& tests  | comment_start<br>& comment_end | draft_release | check_release_status |
+| Scenario                    | bump_version_check | typechecking<br>& tests  | comment_start & <br>comment_end | draft_release | check_release_status |
 |-----------------------------|:------------------:|:-------------------:|:-----------------:|:-------------:|:--------------------:|
 | Normal PR push              |        ✅           |          ✅         |         ✅       |       ✅       |         ✅           |
 | Normal PR merged to main    |        ✅           |          ❌         |         ❌       |       ❌       |         ✅           |
