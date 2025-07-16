@@ -105,6 +105,52 @@ File: `.github/workflows/bump-version.yml`
 
 ***
 
+## Version Bumping Logic
+
+This workflow uses the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) naming convention to automatically determine whether a new release should be a **major**, **minor**, or **patch** version. This is evaluated during the `bump_version` job, specifically in the **"Determine and bump version from commits"** step.
+
+### Commit Message Rules
+
+- **Major version bump**
+  - Triggered if any commit message since the last tag contains:
+    - `BREAKING CHANGE` anywhere in the message body, **or**
+    - an exclamation mark after the type, e.g. `feat!:`, `fix!:`  
+  - Example:  
+    ```
+    feat!: remove support for legacy API
+    ```
+    or
+    ```
+    refactor(api): update response format
+
+    BREAKING CHANGE: clients must update payload parsing
+    ```
+
+- **Minor version bump**
+  - Triggered if any commit message since the last tag starts with:
+    - `feat(` or `feat:`
+  - Example:  
+    ```
+    feat(auth): add login with Google
+    ```
+
+- **Patch version bump**
+  - Used if no commits since the last tag match the above rules (major/minor).
+  - Most other changes like bug fixes, refactors, or documentation will default to a patch bump.
+  - Example:  
+    ```
+    fix(ui): correct button color on dark mode
+    ```
+
+### How it works in the workflow
+
+- The workflow collects all commit messages since the last release tag.
+- It checks for the patterns above in order: major, minor, patch.
+- The highest priority match (major > minor > patch) determines the bump.
+- The new version is then generated and committed automatically.
+
+***
+
 ## Scenario Summary
 
 This table summarizes how each job in the CI pipeline behaves in key scenarios: a normal PR push, an autobump PR push, and after each is merged to the `main` branch. It clarifies which parts of the workflow run in each situation, helping maintainers and contributors understand the pipeline’s logic and what to expect after every PR or automated version bump.
