@@ -85,7 +85,7 @@ File: `.github/workflows/bump-version.yml`
 - If not by the bot, continues—prevents spoofing and accidental triggers.
 
 3. Determine and bump version from commits
-- Determines next semantic version based on commit messages since last tag.
+- Determines next semantic version based on commit messages since the last version bump commit (e.g., chore(release): bump version to ...), not the last tag.
 - Runs update script to increment all version fields.
 - Stores new version in outputs.
 
@@ -107,12 +107,17 @@ File: `.github/workflows/bump-version.yml`
 
 ## Version Bumping Logic
 
+**Note:**  
+This workflow does **not** use the latest Git tag as the reference for version bumping.  
+Instead, it uses the most recent version bump commit on `main` (matching the pattern `chore(release): bump version to ...`).  
+All commit messages since this last bump commit are used to determine the next semantic version, ensuring accurate versioning even if some bumps are not tagged.
+
 This workflow uses the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) naming convention to automatically determine whether a new release should be a **major**, **minor**, or **patch** version. This is evaluated during the `bump_version` job, specifically in the **"Determine and bump version from commits"** step.
 
 ### Commit Message Rules
 
 - **Major version bump**
-  - Triggered if any commit message since the last tag contains:
+  - Triggered if any commit message since the last version bump commit contains:
     - `BREAKING CHANGE` anywhere in the message body, **or**
     - an exclamation mark after the type, e.g. `feat!:`, `fix!:`  
   - Example:  
@@ -127,7 +132,7 @@ This workflow uses the [Conventional Commits](https://www.conventionalcommits.or
     ```
 
 - **Minor version bump**
-  - Triggered if any commit message since the last tag starts with:
+  - Triggered if any commit message since the last version bump commit starts with:
     - `feat(` or `feat:`
   - Example:  
     ```
@@ -135,7 +140,7 @@ This workflow uses the [Conventional Commits](https://www.conventionalcommits.or
     ```
 
 - **Patch version bump**
-  - Used if no commits since the last tag match the above rules (major/minor).
+  - Used if no commits since the last version bump commit match the above rules (major/minor).
   - Most other changes like bug fixes, refactors, or documentation will default to a patch bump.
   - Example:  
     ```
@@ -144,7 +149,7 @@ This workflow uses the [Conventional Commits](https://www.conventionalcommits.or
 
 ### How it works in the workflow
 
-- The workflow collects all commit messages since the last release tag.
+- The workflow collects all commit messages since the last version bump commit.
 - It checks for the patterns above in order: major, minor, patch.
 - The highest priority match (major > minor > patch) determines the bump.
 - The new version is then generated and committed automatically.
