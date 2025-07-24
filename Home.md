@@ -107,10 +107,9 @@ File: `.github/workflows/bump-version.yml`
 
 ## Version Bumping Logic
 
-**Note:**  
-This workflow does **not** use the latest Git tag as the reference for version bumping.  
-Instead, it uses the most recent version bump commit on `main` (matching the pattern `chore(release): bump version to ...`).  
-All commit messages since this last bump commit are used to determine the next semantic version, ensuring accurate versioning even if some bumps are not tagged.
+_**Note:**_
+_This workflow does **not** use the latest Git tag as the reference for version bumping._
+_Instead, it uses the most recent version bump commit on `main` (matching the pattern `chore(release): bump version to ...`). All commit messages since this last bump commit are used to determine the next semantic version, ensuring accurate versioning even if some bumps are not tagged._
 
 This workflow uses the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) naming convention to automatically determine whether a new release should be a **major**, **minor**, or **patch** version. This is evaluated during the `bump_version` job, specifically in the **"Determine and bump version from commits"** step.
 
